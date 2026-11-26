@@ -124,7 +124,7 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:700px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:linear-gradient(135deg,var(--navy) 0%,#262447 55%,var(--navy-2) 100%);color:var(--muted-d)}
-.hero-foto{position:absolute;top:0;right:0;bottom:0;width:46%;background:url("./img/cecilia-retrato.jpg?v=2") 50% 22%/cover no-repeat}
+.hero-foto{position:absolute;top:0;right:0;bottom:0;width:46%;background:url("./img/cecilia-retrato-hero.jpg") 50% 0/cover no-repeat}   /* escritorio: versión sin la pared de arriba, para que ella quede más alta y el recuadro «Atención» no le tape las manos */
 .hero-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(44,42,81,.55) 22%,rgba(44,42,81,0) 48%),linear-gradient(0deg,rgba(34,31,64,.8) 0%,rgba(34,31,64,0) 32%)}
 .hero-foto::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,rgba(242,195,134,0),var(--gold) 30%,var(--gold) 70%,rgba(242,195,134,0))}
 .hero-iso{display:none}
@@ -136,14 +136,15 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
 .hero-h1 em{font-style:italic;color:var(--gold)}
 .hero-sub{max-width:34rem;margin-top:1.5rem;font-size:1.1rem;line-height:1.7}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.3rem}
-.hero-canales{position:absolute;z-index:3;right:max(2rem,calc((100vw - 1240px)/2 + 2rem));bottom:calc(58px + 1.6rem);width:min(620px,40vw);padding:1.1rem 1.4rem 1rem;border-radius:var(--r);background:rgba(34,31,64,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(242,195,134,.22);border-top:3px solid var(--gold)}
+.hero-canales{position:absolute;z-index:3;left:calc(54% + 1.8rem);right:1.8rem;bottom:calc(58px + 1.4rem);padding:1.15rem 1.6rem 1.1rem;border-radius:var(--r);background:rgba(34,31,64,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(242,195,134,.22);border-top:3px solid var(--gold)}   /* tarjeta flotante dentro de la foto, mismo margen a ambos lados (no pisa la línea dorada) */
 .hc-t{font-size:.68rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
-.hero-canales ul{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.hero-canales ul::before{content:"";position:absolute;left:5px;right:30%;top:5px;height:1px;background:rgba(242,195,134,.45)}
+.hero-canales ul{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:1.6rem;align-items:start}
+/* línea de tiempo: un tramo por punto, del borde de cada punto al siguiente (gap 1.6rem) */
+.hero-canales li:not(:last-child)::after{content:"";position:absolute;top:5px;left:19px;width:calc(100% + 1.6rem - 22px);height:1px;background:rgba(242,195,134,.45)}
 .hero-canales li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
 .hc-dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,195,134,.16)}
-.hero-canales strong{display:block;font-family:var(--head);font-size:1.08rem;font-weight:400;line-height:1.2;color:#fff}
-.hero-canales small{font-size:.78rem;color:var(--muted-d)}
+.hero-canales strong{display:block;min-height:2.4em;font-family:var(--head);font-size:1.08rem;font-weight:400;line-height:1.2;color:#fff;text-wrap:balance}
+.hero-canales small{display:block;font-size:.78rem;line-height:1.4;color:var(--muted-d)}
 .hero-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;border-top:1px solid var(--line-d);background:rgba(34,31,64,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hb-in{display:flex;justify-content:space-between;gap:2rem;padding-top:1.05rem;padding-bottom:1.05rem}
 .hero-bar span{display:flex;align-items:center;gap:.7rem;font-size:.74rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#fff}
@@ -158,6 +159,7 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
 .online-sello svg{flex:none;width:38px;height:44px;fill:var(--gold)}
 .online-sello span{font-family:var(--head);font-size:1.2rem;line-height:1.25;color:#fff}
 .online-txt .lead{margin-top:1.3rem}
+.online-p{margin-top:.9rem;font-size:.98rem;color:var(--muted);text-wrap:pretty}
 .pasos{margin:2rem 0 1.8rem}
 .pasos li{display:grid;grid-template-columns:3.4rem 2.2rem 1fr;align-items:start;gap:1rem;padding:1.05rem 0}
 .pasos .p-ic{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:var(--r);background:var(--navy);color:var(--gold);font-size:1.55rem}
@@ -188,8 +190,29 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
 .serv-list li+li{border-top:1px solid var(--line)}
 .serv-list li::before{content:"";position:absolute;left:0;top:1.05rem;width:6px;height:6px;border-radius:50%;background:var(--chest)}
 .serv .link-arrow{align-self:flex-start}
+.serv-sub{margin-top:1.1rem;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--chest)}
+.serv-sub+.serv-list{margin-top:.4rem}
+.serv-nota{margin:-.6rem 0 1.5rem;font-size:.86rem;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.serv-main .serv-nota{color:var(--muted-d)}
 /* principal: navy */
-.serv-main{background:var(--navy);border-color:var(--navy)}
+/* principal: fila completa en horizontal (texto | lista) */
+.serv-main{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"top list" "h list" "p list" "cta list";grid-template-rows:auto auto auto 1fr;column-gap:4rem;background:var(--navy);border-color:var(--navy)}
+.serv-main .serv-top{grid-area:top}
+.serv-main h3{grid-area:h}
+.serv-main>p{grid-area:p;max-width:30rem}
+.serv-main .serv-list{grid-area:list;align-self:center;margin:0}
+.serv-main .link-arrow{grid-area:cta;align-self:end;justify-self:start;margin-top:1.6rem}
+.serv-main .serv-n{position:absolute;top:2.2rem;right:2rem}
+.serv-main>.serv-top:not(.sm-iso){position:static}
+.serv-wide .link-arrow{align-self:center}
+.serv-tr .serv-list li{padding-top:.38rem;padding-bottom:.38rem}
+.serv-tr .serv-list li::before{top:.88rem}
+.serv-tr .serv-sub{margin-top:.9rem}
+.serv-tr .serv-nota{margin:-.8rem 0 1.3rem;font-size:.83rem}
+.serv-tr>p:not([class]){font-size:.9rem}
+.serv-main{position:relative;overflow:hidden}
+.serv-main>*:not(.sm-iso){position:relative;z-index:1}
+.sm-iso{position:absolute;right:-50px;bottom:-120px;width:280px;height:322px;fill:none;stroke:var(--gold);stroke-width:8;opacity:.12;pointer-events:none}
 .serv-main .serv-ic{background:var(--gold);color:var(--navy)}
 .serv-main .serv-n{color:rgba(242,195,134,.5)}
 .serv-main h3{color:#fff}
@@ -200,7 +223,9 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
 .serv-main .link-arrow{color:#fff;border-color:var(--gold)}
 .serv-wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:2rem;padding:1.8rem 2rem}
 .serv-wide .serv-top{margin:0;flex:none}
-.serv-wide .serv-n{display:none}
+.serv-wide{position:relative}
+.serv-wide .serv-n{position:absolute;right:2rem;top:50%;transform:translateY(-50%)}
+.serv-wide .link-arrow{margin-right:4.6rem}
 .sw-txt{flex:1}
 .sw-txt h3{margin-bottom:.5rem}
 .sw-txt p,.sec-bone .sw-txt p{font-size:.94rem;color:var(--muted)}
@@ -229,6 +254,7 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
 .ruta-p strong{font-family:var(--head);font-size:1.7rem;font-weight:400;color:#fff;line-height:1.2}
 .ruta-p small{margin-top:.2rem;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d)}
 .ruta-nota{max-width:46rem;margin:2.6rem auto 0;text-align:center;font-size:1rem}
+.ruta-nota p+p{margin-top:.8rem}
 
 /* ---------- testimonios (patrón de la marca muy tenue) ---------- */
 .testimonios{overflow:hidden}
@@ -253,6 +279,7 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
 .faq summary::after{content:"+";flex:none;font-family:var(--body);font-size:1.5rem;color:var(--chest);transition:transform .3s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 2.6rem 1.4rem .2rem;color:#3E3C55}
+.faq details p:not(:last-of-type){padding-bottom:.75rem}
 
 /* ---------- contacto ---------- */
 .contacto-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:1.6rem;align-items:stretch}
@@ -272,7 +299,9 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
 .datos a{font-family:var(--head);font-size:1.3rem;color:#fff;overflow-wrap:anywhere;transition:color .3s}
 .datos a:hover{color:var(--gold)}
 .redes{position:relative;display:flex;gap:.7rem;margin-top:1.8rem}
-.redes a{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:var(--r);border:1px solid rgba(242,195,134,.4);color:var(--gold);font-size:1.3rem;transition:background .3s,color .3s}
+.redes{flex-wrap:wrap}
+.redes a{display:inline-flex;align-items:center;gap:.6rem;height:2.8rem;padding:0 1.1rem;font-size:.86rem;font-weight:600;letter-spacing:.02em;border-radius:var(--r);border:1px solid rgba(242,195,134,.4);color:var(--gold);transition:background .3s,color .3s}
+.redes a i{font-size:1.3rem}
 .redes a:hover{background:var(--gold);color:var(--navy)}
 .form-card{padding:2.8rem 2.6rem;border-radius:var(--r);background:#F5F1E9;border:1px solid rgba(153,117,86,.28);border-top:3px solid var(--chest);box-shadow:0 34px 60px -42px rgba(44,42,81,.55)}
 .form-card h3{font-size:1.9rem}
@@ -398,7 +427,10 @@ p.eyebrow.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.28em;line-hei
   .sobre-cifra{left:-14px}
   .serv-head{grid-template-columns:1fr;gap:1.2rem}
   .serv-grid{grid-template-columns:1fr 1fr}
-  .serv-main{grid-column:1/-1}
+  .serv-main{grid-column:1/-1;column-gap:2.4rem}
+  .serv-col{grid-column:1/-1}
+  .serv-col .serv-list{columns:2;column-gap:2.4rem}
+  .serv-col .serv-list li{break-inside:avoid}
   .testi-grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}
   .faq-grid{grid-template-columns:1fr;gap:2.6rem}
   .faq-side{position:static}
@@ -410,7 +442,7 @@ p.eyebrow.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.28em;line-hei
   .hero{height:100svh;min-height:0;justify-content:flex-start}
   .hero{justify-content:flex-end}
   .hero-in{flex:0 0 auto;margin-top:auto;padding-top:0;padding-bottom:clamp(1.6rem,5svh,3.4rem)}
-  .hero-foto{position:absolute;top:0;left:0;right:0;bottom:24%;width:100%;height:auto;background-size:cover;background-position:46% 22%}
+  .hero-foto{position:absolute;top:0;left:0;right:0;bottom:24%;width:100%;height:auto;background-image:url("./img/cecilia-retrato.jpg?v=2");background-size:cover;background-position:46% 22%}
   .hero-foto::before{background:radial-gradient(ellipse 70% 36% at 50% 36%,rgba(34,31,64,0) 0%,rgba(34,31,64,.3) 60%,rgba(34,31,64,.65) 100%),linear-gradient(180deg,rgba(34,31,64,.7) 0%,rgba(34,31,64,.05) 18%,rgba(34,31,64,0) 42%,rgba(34,31,64,.85) 70%,#232142 100%),linear-gradient(90deg,rgba(34,31,64,.55) 0%,rgba(34,31,64,0) 22%,rgba(34,31,64,0) 78%,rgba(34,31,64,.55) 100%)}
   .hero-foto::after{display:none}
   .hero-bar{display:none}
@@ -446,6 +478,13 @@ p.eyebrow.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.28em;line-hei
   .online-sello{position:relative;right:auto;bottom:auto;margin:-2.4rem auto 0;width:88%;max-width:300px}
   .online-media::before{display:none}
   .serv-grid{grid-template-columns:1fr}
+  .serv-main{display:flex;flex-direction:column}
+  .serv-main .serv-list{margin:1.2rem 0 1.6rem}
+  .serv-main .link-arrow{margin-top:0}
+  .serv-col .serv-list{columns:1}
+  .serv-main>.serv-top:not(.sm-iso){position:relative}
+  .serv-main .serv-n,.serv-wide .serv-n{position:absolute;top:0;right:0;transform:none}
+  .serv-wide .link-arrow{margin-right:0;align-self:center}
   .serv{padding:2rem 1.5rem;text-align:center;align-items:center}
   .serv-top{position:relative;width:100%;justify-content:center}
   .serv-n{position:absolute;right:0;top:0}
