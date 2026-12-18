@@ -260,11 +260,16 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
 .testimonios{overflow:hidden}
 .testimonios::before{content:"";position:absolute;inset:0;background:url("./logo/tile-cast.svg") center/170px auto repeat;opacity:.11;pointer-events:none}
 .testimonios::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.9) 20%,rgba(255,255,255,0) 75%);pointer-events:none}
-.testimonios .wrap{position:relative;z-index:1}
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.testimonios .wrap,.testi-ticker{position:relative;z-index:1}
+.testi-ticker{overflow:hidden;padding:.4rem 0 2.4rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.testi-track{display:flex;width:max-content;animation:cinta 110s linear infinite}
+.testi-ticker:hover .testi-track{animation-play-state:paused}
+.testi-g{display:flex;align-items:stretch;gap:1.4rem;padding-right:1.4rem;flex:none}
+.testi-g .testi{width:380px;flex:none}
+.testi-g .testi-l{width:520px}
 .testi{display:flex;flex-direction:column;padding:2.2rem 2rem 1.8rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);border-top:3px solid var(--chest);box-shadow:0 22px 40px -34px rgba(44,42,81,.5)}
 .testi>i{font-size:2rem;color:var(--chest)}
-.testi blockquote{flex:1;margin:.8rem 0 1.6rem;font-family:var(--head);font-size:1.22rem;line-height:1.5;color:var(--navy)}
+.testi blockquote{flex:1;margin:.8rem 0 1.6rem;font-family:var(--head);font-size:1.08rem;line-height:1.5;color:var(--navy)}
 .testi figcaption{padding-top:1rem;border-top:1px solid var(--line)}
 .testi figcaption strong{display:block;font-size:.88rem;color:var(--navy)}
 .testi figcaption span{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--chest-d)}
@@ -401,6 +406,7 @@ body.nav-open .mnav-ov{opacity:1;visibility:visible}
   .reveal{opacity:1;transform:none}
   .ruta::before{transform:none}
   .cinta-track{animation:none}
+  .testi-track{animation:none}.testi-ticker{overflow-x:auto}.testi-g[aria-hidden]{display:none}
 }
 .lead,.hero-sub,.serv>p,.sobre-txt p,.faq details p{text-wrap:pretty}
 /* eyebrows idénticos en todas las secciones (que no los pisen reglas de párrafos por sección) */
@@ -431,7 +437,7 @@ p.eyebrow.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.28em;line-hei
   .serv-col{grid-column:1/-1}
   .serv-col .serv-list{columns:2;column-gap:2.4rem}
   .serv-col .serv-list li{break-inside:avoid}
-  .testi-grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}
+  .testi-g .testi{width:300px}.testi-g .testi-l{width:360px}
   .faq-grid{grid-template-columns:1fr;gap:2.6rem}
   .faq-side{position:static}
   .contacto-grid{grid-template-columns:1fr}
